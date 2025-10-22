@@ -8,9 +8,14 @@ class ProductTestCase(unittest.TestCase):
         self.client = self.app.test_client()
 
     def test_products_list(self):
+        """Перевірка відображення сторінки продуктів."""
         response = self.client.get("/products/")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"Молоко", response.data)
+
+        html = response.data.decode("utf-8")
+        self.assertIn("Молоко", html)
+        self.assertIn("Хліб", html)
+        self.assertIn("Яблука", html)
 
 if __name__ == "__main__":
     unittest.main()
