@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Привітання{% endblock %}
+{% block content %}
+  <h2>Привіт, {{ name }}!</h2>
+  <p>Ваш вік: {{ age }}</p>
+
+  <aside>
+    <ul>
+      <li><a href="{{ url_for('users.greetings', name='Anna') }}">Anna</a></li>
+      <li><a href="{{ url_for('users.greetings', name='Bohdan') }}">Bohdan</a></li>
+    </ul>
+  </aside>
+{% endblock %}
