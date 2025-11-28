@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add post</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+select {
+    padding: 6px;
+    border-radius: 5px;
+}
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 450px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+            color: #444;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: #4c6ef5;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3b5bdb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+
+    <h1>Create New Post</h1>
+
+    <form method="POST">
+    {{ form.hidden_tag() }}
+
+    <p>
+        {{ form.title.label }}<br>
+        {{ form.title(size=40) }}
+    </p>
+
+    <p>
+        {{ form.content.label }}<br>
+        {{ form.content(rows=6, cols=40) }}
+    </p>
+
+    <p>
+        {{ form.user_id.label }}<br>
+        {{ form.user_id() }}
+    </p>
+
+    <p>
+        {{ form.tags.label }}<br>
+        {{ form.tags(size=5, multiple=True) }}
+    </p>
+
+    <p>{{ form.submit() }}</p>
+</form>
+
+</div>
+
+</body>
+</html>

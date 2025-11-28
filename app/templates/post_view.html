@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post.title }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .post-container {
+            background: white;
+            padding: 30px;
+            width: 700px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 32px;
+            color: #333;
+        }
+
+        .author {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .content {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 30px;
+        }
+
+        .tags {
+            margin-top: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #edf2ff;
+            color: #3b5bdb;
+            padding: 6px 12px;
+            border-radius: 50px;
+            margin-right: 8px;
+            font-size: 14px;
+            border: 1px solid #d0d8ff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="post-container">
+
+    <h1>{{ post.title }}</h1>
+
+    <div class="author">
+        <strong>Author:</strong> {{ post.author.username }}
+    </div>
+
+    <div class="content">
+        {{ post.content }}
+    </div>
+
+    {% if post.tags %}
+    <div class="tags">
+        <strong>Tags:</strong><br><br>
+        {% for tag in post.tags %}
+            <span class="tag">{{ tag.name }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
