@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Користувачі{% endblock %}
+{% block content %}
+<h2>Усі користувачі</h2>
+
+{% if count == 0 %}
+  <p>Ще немає зареєстрованих користувачів.</p>
+{% else %}
+  <p>Кількість користувачів: {{ count }}</p>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th><th>Username</th><th>Email</th><th>Created</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.created_at }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}
